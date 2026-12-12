@@ -30,6 +30,7 @@ jobs:
         run: |
           mkdir site
           sed "s/__ORDER_PHONE__/${ORDER_PHONE}/g" index.html > site/index.html
+          cp logo.jpeg site/logo.jpeg
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
