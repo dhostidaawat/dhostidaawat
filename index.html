@@ -4,104 +4,112 @@
 <meta charset="utf-8">
 <title>DhostiDaawat – Dhosti ki shuruwad | Nizamabad</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="DhostiDaawat home-style cloud kitchen, Nizamabad. Order chicken and mutton curry, fry and sukka on WhatsApp. Call 9177468882.">
+<meta name="description" content="DhostiDaawat home-style cloud kitchen, Nizamabad. Order chicken and mutton curry, fry and sukka on WhatsApp.">
 <style>
-:root{--cream:#fbf1dc;--ivory:#fffaf0;--maroon:#7d1118;--red:#b3171f;--gold:#f6c21a;--green:#1f5a2e;--ink:#3a1f14;--line:#e6cf9c}
+:root{--cream:#fbf1dc;--paper:#fffaf0;--maroon:#7d1118;--red:#b3171f;--gold:#c9961a;--green:#1f5a2e;--ink:#3a1f14;--line:#d9bf86}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.45;padding-bottom:90px}
-.wrap{max-width:760px;margin:0 auto;padding:0 12px}
-header{text-align:center;padding:22px 12px 10px}
-header h1{margin:0;font-size:clamp(2.2rem,9vw,3.4rem);color:var(--red);letter-spacing:1px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5;padding:14px 14px 100px}
+.card{max-width:720px;margin:0 auto;background:var(--paper);border:3px double var(--maroon);outline:1px solid var(--gold);outline-offset:-9px;padding:28px 22px 22px}
+.orn{text-align:center;color:var(--gold);letter-spacing:6px;font-size:1rem;margin:6px 0}
+header{text-align:center}
+header h1{margin:4px 0 0;font:700 clamp(2.4rem,10vw,3.6rem) Georgia,serif;color:var(--red);letter-spacing:2px}
 header h1 span{color:var(--maroon)}
-header .tag{font-style:italic;color:var(--maroon);margin:2px 0 10px}
-.phone{display:inline-block;background:var(--maroon);color:var(--gold);border:3px solid var(--gold);border-radius:999px;padding:8px 22px;font:800 1.5rem system-ui,sans-serif;text-decoration:none}
-.ribbon{display:block;width:fit-content;margin:22px auto 12px;background:var(--maroon);color:var(--gold);font:italic 700 1.4rem Georgia,serif;padding:6px 30px;border-radius:8px}
-.ribbon.green{background:var(--green)}
-.panel{background:var(--ivory);border:2px solid var(--line);border-radius:14px;padding:6px 14px}
-.item{padding:12px 0;border-bottom:1px dashed var(--line)}
-.item:last-child{border-bottom:0}
-.item h3{margin:0 0 6px;font-size:1.2rem;color:var(--maroon)}
-.item h3 small{font-weight:400;color:var(--ink)}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
-.opt .name{flex:1;font-size:.98rem}
-.price{background:var(--red);color:#fff;font:800 1rem system-ui,sans-serif;padding:4px 14px;border-radius:999px;white-space:nowrap}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--maroon);background:#fff;color:var(--maroon);font:800 1.2rem system-ui,sans-serif;cursor:pointer}
-.qty span{min-width:20px;text-align:center;font:700 1rem system-ui,sans-serif}
-.sunday{background:var(--maroon);color:#fff;border-radius:14px;padding:16px;margin-top:22px}
-.sunday h3{margin:0 0 6px;color:var(--gold);font:italic 800 1.5rem Georgia,serif}
-.sunday .pill{display:inline-block;background:var(--gold);color:var(--maroon);font:800 .95rem system-ui,sans-serif;padding:4px 14px;border-radius:999px;margin:4px 4px 8px 0}
-.sunday ul{margin:6px 0 0;padding-left:20px}
-.special{background:var(--ivory);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:22px;text-align:center}
-.special h3{margin:0 0 8px;color:var(--red);font:italic 800 1.4rem Georgia,serif}
-.dishes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
-.dishes span{background:#fff;border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font:600 .92rem system-ui,sans-serif}
-.banners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.banners div{background:var(--maroon);color:var(--gold);border-radius:12px;padding:12px;text-align:center;font:italic 800 1.1rem Georgia,serif}
-.callbar{background:var(--maroon);color:#fff;border-radius:999px;padding:12px 18px;margin-top:18px;text-align:center;font:700 1rem system-ui,sans-serif}
-.callbar a{color:var(--gold);font-size:1.5rem;font-weight:800;text-decoration:none}
-.addr{background:#f3dfa8;border-radius:10px;padding:10px;margin-top:16px;text-align:center;font:700 .98rem system-ui,sans-serif}
-.note{background:var(--green);color:#fff;border-radius:999px;padding:9px;margin-top:12px;text-align:center;font:italic 700 1rem Georgia,serif}
-.cart{position:fixed;left:0;right:0;bottom:0;background:var(--ivory);border-top:3px solid var(--maroon);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5}
-.cart .sum{font:700 1rem system-ui,sans-serif}
-.cart .sum b{color:var(--red);font-size:1.2rem}
-.send{background:#1fa855;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:800 1rem system-ui,sans-serif;cursor:pointer}
+header .tag{font-style:italic;color:var(--maroon);margin:2px 0 8px}
+header .ph{font:700 1.3rem Georgia,serif;color:var(--maroon);text-decoration:none;letter-spacing:1px}
+h2{text-align:center;margin:26px 0 4px;font:italic 700 1.6rem Georgia,serif;color:var(--maroon)}
+h2 small{display:block;font:400 .85rem Georgia,serif;color:var(--ink)}
+.divider{text-align:center;color:var(--gold);margin:2px 0 12px}
+.dish{margin:14px 0 4px}
+.dish h3{margin:0;font:700 1.15rem Georgia,serif;color:var(--ink);text-transform:uppercase;letter-spacing:1.5px}
+.opt{display:flex;align-items:baseline;gap:6px;margin:6px 0}
+.opt .nm{white-space:nowrap}
+.opt .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.opt .pr{font:700 1.05rem Georgia,serif;color:var(--red);white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.qty button{width:30px;height:30px;border:1.5px solid var(--maroon);background:var(--paper);color:var(--maroon);font:700 1.1rem Georgia,serif;cursor:pointer;border-radius:3px}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.sunday{border:2px solid var(--maroon);background:var(--maroon);color:#fbf1dc;padding:16px;margin-top:26px;text-align:center;outline:1px solid var(--gold);outline-offset:-6px}
+.sunday h3{margin:0;font:italic 700 1.5rem Georgia,serif;color:#f6c21a}
+.sunday p{margin:6px 0}
+.sunday ul{list-style:none;padding:0;margin:8px 0 0}
+.sunday li:before{content:"❖ ";color:#f6c21a}
+.special{text-align:center;margin-top:26px}
+.special h2{margin-top:0}
+.dishes{color:var(--maroon);font-weight:700;letter-spacing:.5px}
+.dishes i{color:var(--gold);font-style:normal;margin:0 8px}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;text-align:center;font:italic 700 1.05rem Georgia,serif;color:var(--maroon)}
+.also div{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:8px}
+.contact{text-align:center;margin-top:22px}
+.contact a{font:700 1.5rem Georgia,serif;color:var(--red);text-decoration:none}
+.contact .addr{margin-top:6px;color:var(--ink)}
+.homestyle{text-align:center;margin-top:16px;font-style:italic;color:var(--green);font-weight:700}
+.details{margin-top:22px;border-top:1px solid var(--gold);padding-top:14px}
+.details input{width:100%;padding:10px;margin-top:8px;border:1px solid var(--line);background:#fff;font:1rem Georgia,serif}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--maroon);color:#fbf1dc;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:3px double #f6c21a;z-index:5}
+.bar b{color:#f6c21a;font-size:1.2rem}
+.send{background:#1f7a3a;color:#fff;border:1px solid #f6c21a;padding:11px 18px;font:700 1rem Georgia,serif;cursor:pointer;border-radius:3px}
 .send:disabled{opacity:.45;cursor:not-allowed}
-.field{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font:1rem system-ui,sans-serif;margin-top:8px;background:#fff}
 </style>
 </head>
 <body>
+<div class="card">
 <header>
+  <div class="orn">❦ ❦ ❦</div>
   <h1>Dhosti<span>Daawat</span></h1>
   <div class="tag">Dhosti ki shuruwad</div>
-  <a class="phone" href="tel:+919177468882">📞 9177468882</a>
+  <a class="ph" href="tel:+__ORDER_PHONE__">Call +__ORDER_PHONE__</a>
+  <div class="orn">──── ❖ ────</div>
 </header>
 
-<main class="wrap">
-  <span class="ribbon">With Raw Meat</span>
-  <div class="panel" id="raw"></div>
+<h2>With Raw Meat<small>per 1 Kg, cooked fresh for you</small></h2>
+<div class="divider">❖</div>
+<div id="raw"></div>
 
-  <span class="ribbon green">Without Meat <small style="font-size:.8rem">(if you bought meat)</small></span>
-  <div class="panel" id="cook"></div>
+<h2>Without Meat<small>if you bought the meat, we cook it for you</small></h2>
+<div class="divider">❖</div>
+<div id="cook"></div>
 
-  <div class="sunday">
-    <h3>Sunday Special</h3>
-    <div><b>Endrikayalu (Peethalu)</b></div>
-    <span class="pill">Meat Price + ₹199 (Cooking)</span><span class="pill">Price is for 2 Pieces</span>
-    <ul>
-      <li>Cooked only on Sundays</li>
-      <li>Minimum Order: 2 Pieces</li>
-      <li>Pre-Orders Only</li>
-      <li>Order at least 1 day before</li>
-    </ul>
-  </div>
+<div class="sunday">
+  <h3>Sunday Special</h3>
+  <p><b>Endrikayalu (Peethalu)</b></p>
+  <p>Meat Price + ₹199 (Cooking) · Price is for 2 Pieces</p>
+  <ul>
+    <li>Cooked only on Sundays</li>
+    <li>Minimum Order: 2 Pieces</li>
+    <li>Pre-Orders Only</li>
+    <li>Order at least 1 day before</li>
+  </ul>
+</div>
 
-  <div class="special">
-    <h3>Dhostidaawat Special</h3>
-    <div class="dishes"><span>Kallu Thalakaya</span><span>Paya Soup</span><span>Boti Curry</span><span>Prawns</span><span>Fish</span></div>
-    <div>Cooked on availability and only on pre-orders. Order a day before, and for cost and any enquiries call us.</div>
-  </div>
+<div class="special">
+  <h2>Dhostidaawat Special</h2>
+  <div class="dishes">Kallu Thalakaya<i>❖</i>Paya Soup<i>❖</i>Boti Curry<i>❖</i>Prawns<i>❖</i>Fish</div>
+  <p>Cooked on availability and only on pre-orders. Order a day before, and for cost and any enquiries call us.</p>
+</div>
 
-  <div class="banners"><div>Party Order also available</div><div>Veg also available on order</div></div>
+<div class="also"><div>Party Order also available</div><div>Veg also available on order</div></div>
 
-  <div class="callbar">For any Enquiries &amp; Orders call us on <a href="tel:+919177468882">9177468882</a></div>
-  <div class="addr">📍 Road no 4, Lalithamba kaman, Nalkal road, Nizamabad - 503003</div>
-  <div class="note">Note : Taste will be like Home Style</div>
+<div class="contact">
+  <div>For any Enquiries &amp; Orders call us on</div>
+  <a href="tel:+__ORDER_PHONE__">+__ORDER_PHONE__</a>
+  <div class="addr">Road no 4, Lalithamba kaman, Nalkal road, Nizamabad - 503003</div>
+</div>
+<div class="homestyle">❦ Note : Taste will be like Home Style ❦</div>
 
-  <div class="panel" style="margin-top:22px;padding:14px">
-    <b>Your details (optional)</b>
-    <input class="field" id="cname" placeholder="Your name">
-    <input class="field" id="cnote" placeholder="Address, delivery time or any note">
-  </div>
-</main>
+<div class="details">
+  <b>Your details (optional)</b>
+  <input id="cname" placeholder="Your name">
+  <input id="cnote" placeholder="Address, delivery time or any note">
+</div>
+</div>
 
-<div class="cart">
-  <div class="sum"><span id="count">0 items</span> · Total <b id="total">₹0</b></div>
+<div class="bar">
+  <div><span id="count">0 items</span> · Total <b id="total">₹0</b></div>
   <button class="send" id="send" disabled>Order on WhatsApp</button>
 </div>
 
 <script>
-var PHONE = "919177468882";
+var PHONE = "__ORDER_PHONE__";
 var RAW = [
   {n:"Chicken Curry (1 Kg)", o:[["With Bagara Rice",749],["Without Bagara Rice",619]]},
   {n:"Chicken Fry (1 Kg)", o:[["With Bagara Rice",799],["Without Bagara Rice",659]]},
@@ -118,10 +126,10 @@ var cart = {};
 function build(list, id, group){
   var h = "";
   list.forEach(function(it, i){
-    h += '<div class="item"><h3>' + it.n + '</h3>';
+    h += '<div class="dish"><h3>' + it.n + '</h3>';
     it.o.forEach(function(op, j){
       var key = group + i + "_" + j;
-      h += '<div class="opt"><span class="name">' + op[0] + '</span><span class="price">₹' + op[1] + '</span>' +
+      h += '<div class="opt"><span class="nm">' + op[0] + '</span><span class="dots"></span><span class="pr">₹' + op[1] + '</span>' +
            '<span class="qty"><button onclick="chg(\'' + key + '\',-1)">−</button><span id="q_' + key + '">0</span><button onclick="chg(\'' + key + '\',1)">+</button></span></div>';
     });
     h += '</div>';
