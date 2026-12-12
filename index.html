@@ -45,6 +45,10 @@ h2 small{display:block;font:400 .85rem Georgia,serif;color:var(--ink)}
 .homestyle{text-align:center;margin-top:16px;font-style:italic;color:var(--green);font-weight:700}
 .details{margin-top:22px;border-top:1px solid var(--gold);padding-top:14px}
 .details input{width:100%;padding:10px;margin-top:8px;border:1px solid var(--line);background:#fff;font:1rem Georgia,serif}
+.howto{margin-top:22px;border-top:1px solid var(--gold);padding-top:14px}
+.howto h2{margin-top:0}
+.howto ol{margin:8px 0 0;padding-left:22px}
+.howto li{margin:5px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--maroon);color:#fbf1dc;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:3px double #f6c21a;z-index:5}
 .bar b{color:#f6c21a;font-size:1.2rem}
 .send{background:#1f7a3a;color:#fff;border:1px solid #f6c21a;padding:11px 18px;font:700 1rem Georgia,serif;cursor:pointer;border-radius:3px}
@@ -99,7 +103,17 @@ h2 small{display:block;font:400 .85rem Georgia,serif;color:var(--ink)}
 <div class="details">
   <b>Your details (optional)</b>
   <input id="cname" placeholder="Your name">
-  <input id="cnote" placeholder="Address, delivery time or any note">
+  <input id="cnote" placeholder="Delivery address">
+</div>
+<div class="howto">
+  <h2>Instructions</h2>
+  <ol>
+    <li>Choose your dishes with the + and − buttons.</li>
+    <li>Type your name and delivery address above.</li>
+    <li>Tap “Order on WhatsApp”. Your order, total and address open as a message to us. Press send.</li>
+    <li>Sunday Special and Dhostidaawat Special dishes are pre-orders only. Order at least 1 day before.</li>
+    <li>For party orders, veg dishes or any enquiry, call us on the number above.</li>
+  </ol>
 </div>
 </div>
 
@@ -166,7 +180,7 @@ document.getElementById("send").onclick = function(){
   var nm = document.getElementById("cname").value.trim();
   var nt = document.getElementById("cnote").value.trim();
   if (nm) lines.push("Name: " + nm);
-  if (nt) lines.push("Note: " + nt);
+  if (nt) lines.push("Address: " + nt);
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 };
 build(RAW, "raw", "r");
