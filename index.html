@@ -50,3 +50,119 @@ header .tag{font-style:italic;color:var(--maroon);margin:2px 0 10px}
 .field{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font:1rem system-ui,sans-serif;margin-top:8px;background:#fff}
 </style>
 </head>
+<body>
+<header>
+  <h1>Dhosti<span>Daawat</span></h1>
+  <div class="tag">Dhosti ki shuruwad</div>
+  <a class="phone" href="tel:+919177468882">📞 9177468882</a>
+</header>
+
+<main class="wrap">
+  <span class="ribbon">With Raw Meat</span>
+  <div class="panel" id="raw"></div>
+
+  <span class="ribbon green">Without Meat <small style="font-size:.8rem">(if you bought meat)</small></span>
+  <div class="panel" id="cook"></div>
+
+  <div class="sunday">
+    <h3>Sunday Special</h3>
+    <div><b>Endrikayalu (Peethalu)</b></div>
+    <span class="pill">Meat Price + ₹199 (Cooking)</span><span class="pill">Price is for 2 Pieces</span>
+    <ul>
+      <li>Cooked only on Sundays</li>
+      <li>Minimum Order: 2 Pieces</li>
+      <li>Pre-Orders Only</li>
+      <li>Order at least 1 day before</li>
+    </ul>
+  </div>
+
+  <div class="special">
+    <h3>Dhostidaawat Special</h3>
+    <div class="dishes"><span>Kallu Thalakaya</span><span>Paya Soup</span><span>Boti Curry</span><span>Prawns</span><span>Fish</span></div>
+    <div>Cooked on availability and only on pre-orders. Order a day before, and for cost and any enquiries call us.</div>
+  </div>
+
+  <div class="banners"><div>Party Order also available</div><div>Veg also available on order</div></div>
+
+  <div class="callbar">For any Enquiries &amp; Orders call us on <a href="tel:+919177468882">9177468882</a></div>
+  <div class="addr">📍 Road no 4, Lalithamba kaman, Nalkal road, Nizamabad - 503003</div>
+  <div class="note">Note : Taste will be like Home Style</div>
+
+  <div class="panel" style="margin-top:22px;padding:14px">
+    <b>Your details (optional)</b>
+    <input class="field" id="cname" placeholder="Your name">
+    <input class="field" id="cnote" placeholder="Address, delivery time or any note">
+  </div>
+</main>
+
+<div class="cart">
+  <div class="sum"><span id="count">0 items</span> · Total <b id="total">₹0</b></div>
+  <button class="send" id="send" disabled>Order on WhatsApp</button>
+</div>
+
+<script>
+var PHONE = "919177468882";
+var RAW = [
+  {n:"Chicken Curry (1 Kg)", o:[["With Bagara Rice",749],["Without Bagara Rice",619]]},
+  {n:"Chicken Fry (1 Kg)", o:[["With Bagara Rice",799],["Without Bagara Rice",659]]},
+  {n:"Mutton Curry (1 Kg)", o:[["With Bagara Rice",1449],["Without Bagara Rice",1299]]},
+  {n:"Mutton Sukka (1 Kg)", o:[["With Bagara Rice",1549],["Without Bagara Rice",1449]]}
+];
+var COOK = [
+  {n:"Chicken Curry (1 Kg)", o:[["Cooking only",249]]},
+  {n:"Chicken Fry (1 Kg)", o:[["Cooking only",299]]},
+  {n:"Mutton Curry (1 Kg)", o:[["Cooking only",349]]},
+  {n:"Mutton Sukka (1 Kg)", o:[["Cooking only",399]]}
+];
+var cart = {};
+function build(list, id, group){
+  var h = "";
+  list.forEach(function(it, i){
+    h += '<div class="item"><h3>' + it.n + '</h3>';
+    it.o.forEach(function(op, j){
+      var key = group + i + "_" + j;
+      h += '<div class="opt"><span class="name">' + op[0] + '</span><span class="price">₹' + op[1] + '</span>' +
+           '<span class="qty"><button onclick="chg(\'' + key + '\',-1)">−</button><span id="q_' + key + '">0</span><button onclick="chg(\'' + key + '\',1)">+</button></span></div>';
+    });
+    h += '</div>';
+  });
+  document.getElementById(id).innerHTML = h;
+}
+function lookup(key){
+  var g = key.charAt(0), p = key.slice(1).split("_");
+  var it = (g === "r" ? RAW : COOK)[+p[0]];
+  return {name: it.n + " – " + it.o[+p[1]][0] + (g === "c" ? " (I bring the meat)" : ""), price: it.o[+p[1]][1]};
+}
+function chg(key, d){
+  cart[key] = Math.max(0, (cart[key] || 0) + d);
+  document.getElementById("q_" + key).textContent = cart[key];
+  refresh();
+}
+function refresh(){
+  var items = 0, total = 0;
+  Object.keys(cart).forEach(function(k){ items += cart[k]; total += cart[k] * lookup(k).price; });
+  document.getElementById("count").textContent = items + (items === 1 ? " item" : " items");
+  document.getElementById("total").textContent = "₹" + total;
+  document.getElementById("send").disabled = items === 0;
+}
+document.getElementById("send").onclick = function(){
+  var lines = ["Hello DhostiDaawat, I want to place an order:", ""], total = 0;
+  Object.keys(cart).forEach(function(k){
+    if (cart[k] > 0){
+      var it = lookup(k);
+      lines.push("• " + it.name + " x " + cart[k] + " = ₹" + (it.price * cart[k]));
+      total += it.price * cart[k];
+    }
+  });
+  lines.push("", "Total: ₹" + total);
+  var nm = document.getElementById("cname").value.trim();
+  var nt = document.getElementById("cnote").value.trim();
+  if (nm) lines.push("Name: " + nm);
+  if (nt) lines.push("Note: " + nt);
+  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+};
+build(RAW, "raw", "r");
+build(COOK, "cook", "c");
+</script>
+</body>
+</html>
