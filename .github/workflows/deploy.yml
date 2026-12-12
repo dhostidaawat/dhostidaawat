@@ -24,13 +24,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Insert phone number from secret
+        env:
+          ORDER_PHONE: ${{ secrets.ORDER_PHONE }}
+        run: |
+          mkdir site
+          sed "s/__ORDER_PHONE__/${ORDER_PHONE}/g" index.html > site/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: site
 
       - name: Deploy
         id: deployment
