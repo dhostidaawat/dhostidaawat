@@ -12,7 +12,13 @@
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5;padding:14px 14px 100px}
 .card{max-width:720px;margin:0 auto;background:var(--paper);border:3px double var(--maroon);outline:1px solid var(--gold);outline-offset:-9px;padding:28px 22px 22px}
 .orn{text-align:center;color:var(--gold);letter-spacing:6px;font-size:1rem;margin:6px 0}
-header{text-align:center}
+header{text-align:left;display:flex;align-items:center;gap:14px;min-height:88px}
+.brand-logo{display:block;width:82px;height:82px;object-fit:contain;flex:0 0 82px}
+.brand-copy{min-width:0}
+header h1{margin:0;font:700 clamp(1.65rem,6vw,2.25rem) Georgia,serif;color:var(--red);letter-spacing:1px}
+header h1 span{color:var(--maroon)}
+header .tag{font-style:italic;color:var(--maroon);margin:0 0 2px;font-size:.95rem}
+@media(max-width:420px){.brand-logo{width:68px;height:68px;flex-basis:68px}header{gap:10px}header h1{font-size:1.55rem}}
 header h1{margin:4px 0 0;font:700 clamp(2.4rem,10vw,3.6rem) Georgia,serif;color:var(--red);letter-spacing:2px}
 header h1 span{color:var(--maroon)}
 header .tag{font-style:italic;color:var(--maroon);margin:2px 0 8px}
@@ -59,11 +65,12 @@ h2 small{display:block;font:400 .85rem Georgia,serif;color:var(--ink)}
 <body>
 <div class="card">
 <header>
-  <img src="logo.svg" alt="DhostiDaawat — Dhosti ki shuruwad, Cloud Kitchen" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto">
-  <h1 style="position:absolute;left:-9999px">DhostiDaawat</h1>
-  <!-- tagline is inside the logo -->
+  <img class="brand-logo" src="logo.svg" alt="DhostiDaawat logo">
+  <div class="brand-copy">
+    <h1>Dhosti<span>Daawat</span></h1>
+    <div class="tag">Dhosti ki shuruwad · Cloud Kitchen</div>
+  </div>
   <!-- phone number is shown in the contact section below -->
-  <div class="orn">──── ❖ ────</div>
 </header>
 
 <h2>With Raw Meat<small>per 1 Kg, cooked fresh for you</small></h2>
