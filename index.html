@@ -122,6 +122,20 @@ h2{font-size:clamp(1.25rem,3.8vw,1.65rem);line-height:1.25}
   html{scroll-behavior:auto}
 }
 
+
+/* Keep the logo at the left while centering the brand text */
+header{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:88px}
+header .brand-logo{position:absolute;left:0;top:50%;transform:translateY(-50%);margin:0}
+header .brand-copy{width:100%;padding-left:92px;padding-right:92px;text-align:center}
+header .brand-copy h1,header .brand-copy .tag{text-align:center}
+@media(max-width:600px){
+  header{min-height:68px}
+  header .brand-copy{padding-left:70px;padding-right:70px}
+}
+@media(max-width:360px){
+  header .brand-copy{padding-left:58px;padding-right:58px}
+}
+
 </style>
 </head>
 <body>
