@@ -187,15 +187,16 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 <div class="homestyle">❦ Note : Taste will be like Home Style ❦</div>
 
 <div class="details">
-  <b>Your details (optional)</b>
+  <b>Your details</b>
   <input id="cname" placeholder="Your name">
   <input id="cnote" placeholder="Delivery address">
+  <input id="cfood" placeholder="Food instructions (e.g. Normal spicy / Less spicy / Extra spicy)">
 </div>
 <div class="howto">
   <h2>Instructions</h2>
   <ol>
     <li>Choose your dishes with the + and − buttons.</li>
-    <li>Type your name and delivery address above.</li>
+    <li>Type your name, delivery address and any food instructions (such as spice level) above.</li>
     <li>Tap “Order on WhatsApp”. Your order, total and address open as a message to us. Press send.</li>
     <li>Sunday Special and Dhostidaawat Special dishes are pre-orders only. Order at least 1 day before.</li>
     <li>For party orders, veg dishes or any enquiry, call us on the number above.</li>
@@ -265,8 +266,10 @@ document.getElementById("send").onclick = function(){
   lines.push("", "Total: ₹" + total);
   var nm = document.getElementById("cname").value.trim();
   var nt = document.getElementById("cnote").value.trim();
+  var food = document.getElementById("cfood").value.trim();
   if (nm) lines.push("Name: " + nm);
   if (nt) lines.push("Address: " + nt);
+  if (food) lines.push("Food instructions: " + food);
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 };
 build(RAW, "raw", "r");
