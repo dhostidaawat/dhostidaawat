@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | DhostiDaawat</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+:root{--cream:#fbf1dc;--paper:#fffaf0;--maroon:#7d1118;--red:#b3171f;--gold:#c9961a;--ink:#3a1f14}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(10px,3vw,24px);background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.card{max-width:760px;margin:auto;background:var(--paper);border:3px double var(--maroon);outline:1px solid var(--gold);outline-offset:-9px;padding:clamp(20px,4vw,36px)}
+header{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;position:relative;min-height:86px}
+.logo{position:absolute;left:0;width:72px;height:72px;object-fit:contain}
+.brand{padding:0 82px}
+h1{margin:0;color:var(--red);font-size:clamp(1.6rem,5vw,2.4rem)}
+.tag{margin:2px 0;color:var(--maroon);font-style:italic}
+.pill{display:inline-block;background:#54230f;color:var(--paper);border:1px solid var(--gold);padding:3px 12px;border-radius:4px;font-weight:bold}
+nav{display:flex;justify-content:center;gap:10px;margin:18px 0 28px}
+nav a{padding:8px 22px;border:1px solid var(--gold);border-radius:4px;color:var(--maroon);text-decoration:none;font-weight:bold}
+nav a.active,nav a:hover{background:var(--maroon);color:var(--paper)}
+h2{text-align:center;color:var(--maroon);font-style:italic}
+.contact-item{padding:16px 8px;border-top:1px solid var(--gold);text-align:center}
+.contact-item strong{display:block;color:var(--maroon);font-size:1.1rem}
+.contact-item a{color:var(--red);font-weight:bold;text-decoration:none}
+.note{text-align:center;color:var(--green,#1f5a2e);font-style:italic;margin-top:22px}
+@media(max-width:480px){.logo{width:54px;height:54px}.brand{padding:0 58px}nav a{padding:8px 18px}}
+</style>
+</head>
+<body>
+<main class="card">
+<header>
+<img class="logo" src="logo.svg" alt="DhostiDaawat logo">
+<div class="brand"><h1>DhostiDaawat</h1><div class="tag">Dhosti ki shuruwad</div><span class="pill">Cloud Kitchen</span></div>
+</header>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="contact.html">Contact</a></nav>
+<h2>Contact Us</h2>
+<p style="text-align:center">We would love to hear from you. Contact us for orders and enquiries.</p>
+<section class="contact-item"><strong>Call for orders &amp; enquiries</strong><a href="tel:+__ORDER_PHONE__">+__ORDER_PHONE__</a></section>
+<section class="contact-item"><strong>WhatsApp</strong><a href="https://wa.me/__ORDER_PHONE__">Chat with DhostiDaawat</a></section>
+<section class="contact-item"><strong>Our Location</strong>Road No. 4, Lalithamba Kaman,<br>Nalkal Road, Nizamabad – 503003</section>
+<p class="note">Freshly cooked food, just like home.</p>
+</main>
+</body>
+</html>
