@@ -287,9 +287,14 @@ function setCustomQty(key, value){
 function refresh(){
   var selections = 0, total = 0;
   Object.keys(cart).forEach(function(k){
+    var priceLabel = document.getElementById("price_" + k);
     if (cart[k] > 0) {
       selections++;
-      total += cart[k] * lookup(k).pricePerKg;
+      var amount = lineTotal(k, cart[k]);
+      total += amount;
+      if (priceLabel) priceLabel.textContent = cart[k] + " Kg: " + money(amount);
+    } else if (priceLabel) {
+      priceLabel.textContent = "0.5 Kg: " + money(lineTotal(k, 0.5));
     }
   });
   document.getElementById("count").textContent = selections + (selections === 1 ? " selection" : " selections");
@@ -314,9 +319,9 @@ document.getElementById("send").onclick = function(){
   Object.keys(cart).forEach(function(k){
     if (cart[k] > 0){
       var it = lookup(k);
-      var lineTotal = it.pricePerKg * cart[k];
-      lines.push("• " + it.name + " — " + cart[k] + " Kg × " + money(it.pricePerKg) + "/Kg = " + money(lineTotal));
-      total += lineTotal;
+      var amount = lineTotal(k, cart[k]);
+      lines.push("• " + it.name + " — " + cart[k] + " Kg = " + money(amount));
+      total += amount;
     }
   });
   lines.push("", "Total: " + money(total));
