@@ -33,7 +33,11 @@ h2 small{display:block;font:400 .85rem Georgia,serif;color:var(--ink)}
 .opt .nm{white-space:nowrap}
 .opt .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
 .opt .pr{font:700 1.05rem Georgia,serif;color:var(--red);white-space:nowrap}
-.qty{display:inline-flex;align-items:center;gap:6px;margin-left:8px}\n.qty-select{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:8px}\n.qty-select select,.custom-kg{max-width:100%;min-height:36px;padding:5px 8px;border:1px solid var(--maroon);border-radius:4px;background:#fffaf0;color:var(--ink);font: .95rem Georgia,serif}\n.custom-kg{width:82px}\n.custom-kg[hidden]{display:none}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.qty-select{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:8px}
+.qty-select select,.custom-kg{max-width:100%;min-height:36px;padding:5px 8px;border:1px solid var(--maroon);border-radius:4px;background:#fffaf0;color:var(--ink);font: .95rem Georgia,serif}
+.custom-kg{width:82px}
+.custom-kg[hidden]{display:none}
 .qty button{width:30px;height:30px;border:1.5px solid var(--maroon);background:var(--paper);color:var(--maroon);font:700 1.1rem Georgia,serif;cursor:pointer;border-radius:3px}
 .qty span{min-width:18px;text-align:center;font-weight:700}
 .sunday{border:2px solid var(--maroon);background:var(--maroon);color:#fbf1dc;padding:16px;margin-top:26px;text-align:center;outline:1px solid var(--gold);outline-offset:-6px}
@@ -102,7 +106,9 @@ h2{font-size:clamp(1.25rem,3.8vw,1.65rem);line-height:1.25}
   .opt .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
   .opt .dots{display:none}
   .opt .pr{white-space:nowrap}
-  .qty{gap:4px;margin-left:0}\n  .qty-select{margin-left:0;justify-content:flex-end}\n  .qty-select select{max-width:142px;font-size:.88rem}
+  .qty{gap:4px;margin-left:0}
+  .qty-select{margin-left:0;justify-content:flex-end}
+  .qty-select select{max-width:142px;font-size:.88rem}
   .qty button{width:34px;height:36px}
   .also{gap:7px;font-size:.92rem}
   .sunday{padding:14px 10px}
@@ -264,7 +270,11 @@ function lookup(key){
   var it = (g === "r" ? RAW : COOK)[+p[0]];
   return {name: it.n + " – " + it.o[+p[1]][0] + (g === "c" ? " (I bring the meat)" : ""), pricePerKg: it.o[+p[1]][1]};
 }
-function lineTotal(key, quantity){\n  var base = lookup(key).pricePerKg * quantity;\n  return quantity === 0.5 ? base + 50 : base;\n}\nfunction setQty(key, value){
+function lineTotal(key, quantity){
+  var base = lookup(key).pricePerKg * quantity;
+  return quantity === 0.5 ? base + 50 : base;
+}
+function setQty(key, value){
   var custom = document.getElementById("custom_" + key);
   if (value === "custom") {
     custom.hidden = false;
@@ -329,7 +339,8 @@ document.getElementById("send").onclick = function(){
   if (nm) lines.push("Name: " + nm);
   if (nt) lines.push("Address: " + nt);
   if (food) lines.push("Food instructions: " + food);
-  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("
+")), "_blank");
 };
 ["cname","cnote"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){
