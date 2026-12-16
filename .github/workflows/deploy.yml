@@ -30,6 +30,7 @@ jobs:
         run: |
           mkdir site
           sed "s/__ORDER_PHONE__/${ORDER_PHONE}/g" index.html > site/index.html
+          sed "s/__ORDER_PHONE__/${ORDER_PHONE}/g" contact.html > site/contact.html
           cp logo.svg site/logo.svg
 
       - name: Setup Pages
