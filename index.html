@@ -339,8 +339,7 @@ document.getElementById("send").onclick = function(){
   if (nm) lines.push("Name: " + nm);
   if (nt) lines.push("Address: " + nt);
   if (food) lines.push("Food instructions: " + food);
-  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("
-")), "_blank");
+  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\\n")), "_blank");
 };
 ["cname","cnote"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){
