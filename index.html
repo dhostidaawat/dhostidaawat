@@ -257,7 +257,7 @@ function build(list, id, group){
         options += '<option value="' + kg + '">' + kg + ' Kg</option>';
       }
       options += '<option value="custom">More than 10 Kg</option>';
-      h += '<div class="opt"><span class="nm">' + op[0] + '</span><span class="dots"></span><span class="pr">' + money(op[1]) + ' / Kg</span><span class="selected-price" id="price_' + key + '">0.5 Kg: ' + money(op[1] * 0.5 + 50) + '</span>' +
+      h += '<div class="opt"><span class="nm">' + op[0] + '</span><span class="dots"></span><span class="pr">' + money(op[1]) + ' / Kg</span>' +
            '<span class="qty-select"><select id="q_' + key + '" aria-label="Quantity for ' + it.n + ' - ' + op[0] + '" onchange="setQty(\'' + key + '\',this.value)">' + options + '</select>' +
            '<input class="custom-kg" id="custom_' + key + '" type="number" min="10.5" step="0.5" placeholder="Kg" aria-label="Custom quantity in kilograms" oninput="setCustomQty(\'' + key + '\',this.value)" hidden></span></div>';
     });
