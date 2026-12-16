@@ -330,7 +330,7 @@ document.getElementById("send").onclick = function(){
     if (cart[k] > 0){
       var it = lookup(k);
       var amount = lineTotal(k, cart[k]);
-      lines.push("• " + it.name);
+      lines.push("• " + it.name.replace(/ \(1 Kg\)$/i, "") + " — " + cart[k] + " Kg");
       total += amount;
     }
   });
