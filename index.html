@@ -206,7 +206,7 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 <div class="howto">
   <h2>Instructions</h2>
   <ol>
-    <li>Choose your dishes with the + and − buttons.</li>
+    <li>Choose a dish and use + or − to set the quantity. The first + adds 1 Kg; each later step changes by 0.5 Kg.</li>
     <li>Type your name, delivery address and any food instructions (such as spice level) above.</li>
     <li>Tap “Order on WhatsApp”. Your order, total and address open as a message to us. Press send.</li>
     <li>Sunday Special and Dhostidaawat Special dishes are pre-orders only. Order at least 1 day before.</li>
@@ -235,14 +235,17 @@ var COOK = [
   {n:"Mutton Sukka (1 Kg)", o:[["Cooking only",399]]}
 ];
 var cart = {};
+function money(value){
+  return "₹" + (Number.isInteger(value) ? value : value.toFixed(2));
+}
 function build(list, id, group){
   var h = "";
   list.forEach(function(it, i){
     h += '<div class="dish"><h3>' + it.n + '</h3>';
     it.o.forEach(function(op, j){
       var key = group + i + "_" + j;
-      h += '<div class="opt"><span class="nm">' + op[0] + '</span><span class="dots"></span><span class="pr">₹' + op[1] + '</span>' +
-           '<span class="qty"><button onclick="chg(\'' + key + '\',-1)">−</button><span id="q_' + key + '">0</span><button onclick="chg(\'' + key + '\',1)">+</button></span></div>';
+      h += '<div class="opt"><span class="nm">' + op[0] + '</span><span class="dots"></span><span class="pr">' + money(op[1]) + ' / Kg</span>' +
+           '<span class="qty"><button aria-label="Decrease quantity" onclick="chg(\\'' + key + '\\',-1)">−</button><span id="q_' + key + '">0 Kg</span><button aria-label="Increase quantity" onclick="chg(\\'' + key + '\\',1)">+</button></span></div>';
     });
     h += '</div>';
   });
@@ -251,19 +254,26 @@ function build(list, id, group){
 function lookup(key){
   var g = key.charAt(0), p = key.slice(1).split("_");
   var it = (g === "r" ? RAW : COOK)[+p[0]];
-  return {name: it.n + " – " + it.o[+p[1]][0] + (g === "c" ? " (I bring the meat)" : ""), price: it.o[+p[1]][1]};
+  return {name: it.n + " – " + it.o[+p[1]][0] + (g === "c" ? " (I bring the meat)" : ""), pricePerKg: it.o[+p[1]][1]};
 }
-function chg(key, d){
-  cart[key] = Math.max(0, (cart[key] || 0) + d);
-  document.getElementById("q_" + key).textContent = cart[key];
+function chg(key, direction){
+  var current = cart[key] || 0;
+  if (direction > 0) cart[key] = current === 0 ? 1 : current + 0.5;
+  else cart[key] = current <= 1 ? (current === 1 ? 0.5 : 0) : current - 0.5;
+  document.getElementById("q_" + key).textContent = cart[key] ? cart[key] + " Kg" : "0 Kg";
   refresh();
 }
 function refresh(){
-  var items = 0, total = 0;
-  Object.keys(cart).forEach(function(k){ items += cart[k]; total += cart[k] * lookup(k).price; });
-  document.getElementById("count").textContent = items + (items === 1 ? " item" : " items");
-  document.getElementById("total").textContent = "₹" + total;
-  document.getElementById("send").disabled = items === 0;
+  var selections = 0, total = 0;
+  Object.keys(cart).forEach(function(k){
+    if (cart[k] > 0) {
+      selections++;
+      total += cart[k] * lookup(k).pricePerKg;
+    }
+  });
+  document.getElementById("count").textContent = selections + (selections === 1 ? " selection" : " selections");
+  document.getElementById("total").textContent = money(total);
+  document.getElementById("send").disabled = selections === 0;
 }
 document.getElementById("send").onclick = function(){
   var nm = document.getElementById("cname").value.trim();
@@ -283,11 +293,12 @@ document.getElementById("send").onclick = function(){
   Object.keys(cart).forEach(function(k){
     if (cart[k] > 0){
       var it = lookup(k);
-      lines.push("• " + it.name + " x " + cart[k] + " = ₹" + (it.price * cart[k]));
-      total += it.price * cart[k];
+      var lineTotal = it.pricePerKg * cart[k];
+      lines.push("• " + it.name + " — " + cart[k] + " Kg × " + money(it.pricePerKg) + "/Kg = " + money(lineTotal));
+      total += lineTotal;
     }
   });
-  lines.push("", "Total: ₹" + total);
+  lines.push("", "Total: " + money(total));
   var food = document.getElementById("cfood").value.trim();
   if (nm) lines.push("Name: " + nm);
   if (nt) lines.push("Address: " + nt);
