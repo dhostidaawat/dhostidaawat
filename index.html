@@ -137,6 +137,12 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
   header .brand-copy{padding-left:58px;padding-right:58px}
 }
 
+.site-nav{display:flex;justify-content:center;gap:10px;margin:14px auto 20px}
+.site-nav a{display:inline-block;padding:8px 22px;border:1px solid var(--gold);border-radius:4px;color:var(--maroon);text-decoration:none;font-weight:700}
+.site-nav a.active,.site-nav a:hover{background:var(--maroon);color:var(--paper)}
+.details input.invalid{border:2px solid var(--red);background:#fff0f0}
+.details .error{display:none;color:var(--red);font-weight:700;margin:8px 0}
+.details .error.show{display:block}
 </style>
 </head>
 <body>
@@ -150,6 +156,10 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
   </div>
   <!-- phone number is shown in the contact section below -->
 </header>
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="active" href="index.html">Home</a>
+  <a href="contact.html">Contact</a>
+</nav>
 
 <h2>With Raw Meat<small>per 1 Kg, cooked fresh for you</small></h2>
 <div class="divider">❖</div>
@@ -188,8 +198,9 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 
 <div class="details">
   <b>Your details</b>
-  <input id="cname" placeholder="Your name">
-  <input id="cnote" placeholder="Delivery address">
+  <p class="error" id="detailError" role="alert">Please enter your name and delivery address before ordering.</p>
+  <input id="cname" placeholder="Your name (required)" aria-label="Your name" required>
+  <input id="cnote" placeholder="Delivery address (required)" aria-label="Delivery address" required>
   <input id="cfood" placeholder="Food instructions (e.g. Normal spicy / Less spicy / Extra spicy)">
 </div>
 <div class="howto">
@@ -255,6 +266,19 @@ function refresh(){
   document.getElementById("send").disabled = items === 0;
 }
 document.getElementById("send").onclick = function(){
+  var nm = document.getElementById("cname").value.trim();
+  var nt = document.getElementById("cnote").value.trim();
+  var nameField = document.getElementById("cname");
+  var addressField = document.getElementById("cnote");
+  var missing = !nm || !nt;
+  nameField.classList.toggle("invalid", !nm);
+  addressField.classList.toggle("invalid", !nt);
+  document.getElementById("detailError").classList.toggle("show", missing);
+  if (missing) {
+    document.querySelector(".details").scrollIntoView({behavior:"smooth",block:"center"});
+    (!nm ? nameField : addressField).focus({preventScroll:true});
+    return;
+  }
   var lines = ["Hello DhostiDaawat, I want to place an order:", ""], total = 0;
   Object.keys(cart).forEach(function(k){
     if (cart[k] > 0){
@@ -264,14 +288,20 @@ document.getElementById("send").onclick = function(){
     }
   });
   lines.push("", "Total: ₹" + total);
-  var nm = document.getElementById("cname").value.trim();
-  var nt = document.getElementById("cnote").value.trim();
   var food = document.getElementById("cfood").value.trim();
   if (nm) lines.push("Name: " + nm);
   if (nt) lines.push("Address: " + nt);
   if (food) lines.push("Food instructions: " + food);
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 };
+["cname","cnote"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    this.classList.toggle("invalid", !this.value.trim());
+    if (document.getElementById("cname").value.trim() && document.getElementById("cnote").value.trim()) {
+      document.getElementById("detailError").classList.remove("show");
+    }
+  });
+});
 build(RAW, "raw", "r");
 build(COOK, "cook", "c");
 </script>
