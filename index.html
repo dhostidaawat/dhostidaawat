@@ -245,7 +245,7 @@ function build(list, id, group){
     it.o.forEach(function(op, j){
       var key = group + i + "_" + j;
       h += '<div class="opt"><span class="nm">' + op[0] + '</span><span class="dots"></span><span class="pr">' + money(op[1]) + ' / Kg</span>' +
-           '<span class="qty"><button aria-label="Decrease quantity" onclick="chg(\\'' + key + '\\',-1)">−</button><span id="q_' + key + '">0 Kg</span><button aria-label="Increase quantity" onclick="chg(\\'' + key + '\\',1)">+</button></span></div>';
+           '<span class="qty"><button aria-label="Decrease quantity" onclick="chg(\'' + key + '\',-1)">−</button><span id="q_' + key + '">0 Kg</span><button aria-label="Increase quantity" onclick="chg(\'' + key + '\',1)">+</button></span></div>';
     });
     h += '</div>';
   });
