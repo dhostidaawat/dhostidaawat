@@ -28,6 +28,7 @@ h2 small{display:block;font:400 .85rem Georgia,serif;color:var(--ink)}
 .divider{text-align:center;color:var(--gold);margin:2px 0 12px}
 .dish{margin:14px 0 4px}
 .dish h3{margin:0;font:700 1.15rem Georgia,serif;color:var(--ink);text-transform:uppercase;letter-spacing:1.5px}
+.serving-note{margin:2px 0 6px;color:#795b42;font:italic .82rem Georgia,serif}
 .opt{display:flex;align-items:baseline;gap:6px;margin:6px 0}
 .opt .nm{white-space:nowrap}
 .opt .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
@@ -241,7 +242,7 @@ function money(value){
 function build(list, id, group){
   var h = "";
   list.forEach(function(it, i){
-    h += '<div class="dish"><h3>' + it.n + '</h3>';
+    h += '<div class="dish"><h3>' + it.n + '</h3><div class="serving-note">Approx. serves 2–3 people per Kg</div>';
     it.o.forEach(function(op, j){
       var key = group + i + "_" + j;
       var options = '<option value="0">Choose quantity</option>';
