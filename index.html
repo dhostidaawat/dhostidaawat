@@ -206,6 +206,7 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 <div class="details">
   <b>Your details</b>
   <p class="error" id="detailError" role="alert">Please enter your name and delivery address before ordering.</p>
+  <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
   <input id="cname" placeholder="Your name (required)" aria-label="Your name" required>
   <input id="cnote" placeholder="Delivery address (required)" aria-label="Delivery address" required>
   <input id="cfood" placeholder="Food instructions (e.g. Normal spicy / Less spicy / Extra spicy)">
@@ -335,7 +336,9 @@ document.getElementById("send").onclick = function(){
     }
   });
   lines.push("", "Total: " + money(total));
+  var phone = document.getElementById("cphone").value.trim();
   var food = document.getElementById("cfood").value.trim();
+  if (phone) lines.push("Phone: " + phone);
   if (nm) lines.push("Name: " + nm);
   if (nt) lines.push("Address: " + nt);
   if (food) lines.push("Food instructions: " + food);
