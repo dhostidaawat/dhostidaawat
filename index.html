@@ -152,6 +152,29 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 .details .field-error.show{display:block}
 .details .validation-hint{color:#795b42;font: .82rem Arial,sans-serif;margin:7px 0 0}
 .details input:focus{outline:2px solid var(--gold);outline-offset:1px}
+
+/* Responsive logo sizing: keep the mark inside the header at every width */
+header{min-height:clamp(76px,11vw,112px);padding-left:0;padding-right:0}
+header .brand-logo{
+  width:clamp(68px,10vw,104px);
+  height:clamp(72px,10.8vw,112px);
+  max-width:24%;
+  object-fit:contain;
+}
+header .brand-copy{padding-left:clamp(82px,12vw,120px);padding-right:clamp(82px,12vw,120px)}
+@media(max-width:600px){
+  header{min-height:76px}
+  header .brand-logo{width:clamp(58px,17vw,76px);height:clamp(62px,18vw,82px);max-width:22%}
+  header .brand-copy{padding-left:clamp(68px,20vw,86px);padding-right:clamp(68px,20vw,86px)}
+}
+@media(max-width:360px){
+  header{min-height:68px}
+  header .brand-logo{width:58px;height:62px}
+  header .brand-copy{padding-left:64px;padding-right:64px}
+  header h1{font-size:clamp(1.18rem,6vw,1.35rem);letter-spacing:0}
+  header .brand-copy .tag{font-size:.68rem;padding-left:6px;padding-right:6px}
+}
+
 </style>
 </head>
 <body>
