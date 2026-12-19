@@ -361,12 +361,12 @@ document.getElementById("send").onclick = function(){
   }
   var nm = document.getElementById("cname").value.trim();
   var nt = document.getElementById("cnote").value.trim();
-  var lines = ["Hello DhostiDaawat, I want to place an order:", "", "CUSTOMER DETAILS", "------------------------------"];
+  var lines = ["*Hello DhostiDaawat! I would like to place an order.*", "", "*CUSTOMER DETAILS*", "------------------------------"];
   var phone = document.getElementById("cphone").value.trim();
   var food = document.getElementById("cfood").value.trim();
-  if (phone) lines.push("Phone: " + phone);
-  lines.push("Name: " + nm, "Address: " + nt);
-  if (food) lines.push("Food instructions: " + food);
+  if (phone) lines.push("*Phone:* " + phone);
+  lines.push("*Name:* " + nm, "*Address:* " + nt);
+  if (food) lines.push("*Food instructions:* " + food);
 
   var total = 0;
   var itemRows = [];
@@ -382,17 +382,17 @@ document.getElementById("send").onclick = function(){
   var delivery = hasItems ? deliveryFor(total) : 0;
   if (hasItems) {
     var subtotal = total;
-    lines.push("", "ORDER COST SUMMARY", "------------------------------");
+    lines.push("", "*ORDER COST SUMMARY*", "------------------------------");
     itemRows.forEach(function(item,index){
-      lines.push((index+1) + ". " + item.name);
-      lines.push("   Quantity: " + item.qty + "     Amount: " + money(item.amount));
+      lines.push((index+1) + ". *" + item.name + "*");
+      lines.push("   Qty: " + item.qty + "  |  Amount: " + money(item.amount));
     });
-    lines.push("------------------------------");
-    lines.push("Subtotal          " + money(subtotal));
-    lines.push("Delivery          " + (delivery === 0 ? "FREE" : money(delivery)));
-    lines.push("------------------------------");
     total += delivery;
-    lines.push("TOTAL             " + money(total));
+    lines.push("------------------------------");
+    lines.push("*Subtotal:* " + money(subtotal));
+    lines.push("*Delivery:* " + (delivery === 0 ? "FREE" : money(delivery)));
+    lines.push("------------------------------");
+    lines.push("*TOTAL:* " + money(total));
   }
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 };
