@@ -337,38 +337,39 @@ document.getElementById("send").onclick = function(){
     (!nm ? nameField : addressField).focus({preventScroll:true});
     return;
   }
-  var lines = ["Hello DhostiDaawat, I want to place an order:", ""], total = 0;
+  var lines = ["Hello DhostiDaawat, I want to place an order:", "", "CUSTOMER DETAILS", "------------------------------"];
+  var phone = document.getElementById("cphone").value.trim();
+  var food = document.getElementById("cfood").value.trim();
+  if (phone) lines.push("Phone: " + phone);
+  lines.push("Name: " + nm, "Address: " + nt);
+  if (food) lines.push("Food instructions: " + food);
+
+  var total = 0;
+  var itemRows = [];
   Object.keys(cart).forEach(function(k){
     if (cart[k] > 0){
       var it = lookup(k);
       var amount = lineTotal(k, cart[k]);
-      lines.push("• " + it.name.replace(/ \(1 Kg\)$/i, "") + " — " + cart[k] + " Kg");
+      itemRows.push({name: it.name.replace(/ \\(1 Kg\\)$/i, ""), qty: cart[k] + " Kg", amount: amount});
       total += amount;
     }
   });
-  var hasItems = Object.keys(cart).some(function(k){ return cart[k] > 0; });
+  var hasItems = itemRows.length > 0;
   var delivery = hasItems ? deliveryFor(total) : 0;
   if (hasItems) {
     var subtotal = total;
+    lines.push("", "COST DETAILS", "----------------------------------------------------------------");
+    lines.push("Item | Quantity | Amount");
+    lines.push("----------------------------------------------------------------");
+    itemRows.forEach(function(item){
+      lines.push(item.name + " | " + item.qty + " | " + money(item.amount));
+    });
     total += delivery;
-    lines.push(
-      "",
-      "ORDER SUMMARY",
-      "------------------------------",
-      "Subtotal         | " + money(subtotal),
-      "Delivery charges | " + (delivery === 0 ? "FREE" : money(delivery)),
-      "------------------------------",
-      "TOTAL            | " + money(total)
-    );
-  } else {
-    lines.push("Total: " + money(total));
+    lines.push("----------------------------------------------------------------");
+    lines.push("Subtotal | | " + money(subtotal));
+    lines.push("Delivery charges | | " + (delivery === 0 ? "FREE" : money(delivery)));
+    lines.push("TOTAL | | " + money(total));
   }
-  var phone = document.getElementById("cphone").value.trim();
-  var food = document.getElementById("cfood").value.trim();
-  if (phone) lines.push("Phone: " + phone);
-  if (nm) lines.push("Name: " + nm);
-  if (nt) lines.push("Address: " + nt);
-  if (food) lines.push("Food instructions: " + food);
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 };
 ["cname","cnote"].forEach(function(id){
