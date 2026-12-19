@@ -224,7 +224,7 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 </div>
 
 <div class="bar">
-  <div><span id="count">0 items</span> · Total <b id="total">₹0</b></div>
+  <div><span id="count">0 items</span> · Total (incl. delivery) <b id="total">₹0</b></div>
   <button class="send" id="send" disabled>Order on WhatsApp</button>
 </div>
 
@@ -295,19 +295,21 @@ function setCustomQty(key, value){
   else delete cart[key];
   refresh();
 }
+var DELIVERY_CHARGE = 49;
 function refresh(){
-  var selections = 0, total = 0;
+  var selections = 0, subtotal = 0;
   Object.keys(cart).forEach(function(k){
     var priceLabel = document.getElementById("price_" + k);
     if (cart[k] > 0) {
       selections++;
       var amount = lineTotal(k, cart[k]);
-      total += amount;
+      subtotal += amount;
       if (priceLabel) priceLabel.textContent = cart[k] + " Kg: " + money(amount);
     } else if (priceLabel) {
       priceLabel.textContent = "0.5 Kg: " + money(lineTotal(k, 0.5));
     }
   });
+  var total = selections > 0 ? subtotal + DELIVERY_CHARGE : 0;
   document.getElementById("count").textContent = selections + (selections === 1 ? " selection" : " selections");
   document.getElementById("total").textContent = money(total);
   document.getElementById("send").disabled = selections === 0;
@@ -335,7 +337,11 @@ document.getElementById("send").onclick = function(){
       total += amount;
     }
   });
-  lines.push("", "Total: " + money(total));
+  if (Object.keys(cart).some(function(k){ return cart[k] > 0; })) {
+    total += DELIVERY_CHARGE;
+    lines.push("", "Delivery charges: " + money(DELIVERY_CHARGE));
+  }
+  lines.push("Total: " + money(total));
   var phone = document.getElementById("cphone").value.trim();
   var food = document.getElementById("cfood").value.trim();
   if (phone) lines.push("Phone: " + phone);
