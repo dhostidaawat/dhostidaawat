@@ -385,7 +385,7 @@ document.getElementById("send").onclick = function(){
     lines.push("", "ORDER COST SUMMARY", "------------------------------");
     itemRows.forEach(function(item,index){
       lines.push((index+1) + ". " + item.name);
-      lines.push("   " + item.qty + "  ×  " + money(item.amount / (Number(item.qty.replace(" Kg","")) || 1)) + "  =  " + money(item.amount));
+      lines.push("   Quantity: " + item.qty + "     Amount: " + money(item.amount));
     });
     lines.push("------------------------------");
     lines.push("Subtotal          " + money(subtotal));
@@ -399,7 +399,6 @@ document.getElementById("send").onclick = function(){
 ["cphone","cname","cnote"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){
     if (id === "cphone") this.value = this.value.replace(/[^0-9]/g,"").slice(0,10);
-    if (id === "cname") this.value = this.value.replace(/[^A-Za-z ]/g,"");
     validateDetails();
   });
 });
