@@ -148,8 +148,10 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 .site-nav a{display:inline-block;padding:8px 22px;border:1px solid var(--gold);border-radius:4px;color:var(--maroon);text-decoration:none;font-weight:700}
 .site-nav a.active,.site-nav a:hover{background:var(--maroon);color:var(--paper)}
 .details input.invalid{border:2px solid var(--red);background:#fff0f0}
-.details .error{display:none;color:var(--red);font-weight:700;margin:8px 0}
-.details .error.show{display:block}
+.details .field-error{display:none;color:var(--red);font:700 .82rem Arial,sans-serif;margin:3px 0 5px}
+.details .field-error.show{display:block}
+.details .validation-hint{color:#795b42;font: .82rem Arial,sans-serif;margin:7px 0 0}
+.details input:focus{outline:2px solid var(--gold);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -206,10 +208,13 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 <p class="homestyle">❦ Free delivery on orders above ₹3,000 ❦</p>
 <div class="details">
   <b>Your details</b>
-  <p class="error" id="detailError" role="alert">Please enter your name and delivery address before ordering.</p>
-  <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
-  <input id="cname" placeholder="Your name (required)" aria-label="Your name" required>
-  <input id="cnote" placeholder="Delivery address (required)" aria-label="Delivery address" required>
+  <input id="cphone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="Phone number (optional, 10 digits)" aria-label="Phone number (optional, 10 digits)">
+  <div class="field-error" id="phoneError" role="alert">Phone number must contain exactly 10 digits (numbers only).</div>
+  <input id="cname" type="text" autocomplete="name" pattern="[A-Za-z ]+" placeholder="Your name (letters only, required)" aria-label="Your name (letters only)" required>
+  <div class="field-error" id="nameError" role="alert">Name can contain letters and spaces only. Please remove numbers or special characters.</div>
+  <input id="cnote" type="text" autocomplete="street-address" placeholder="Delivery address (required)" aria-label="Delivery address" required>
+  <div class="field-error" id="addressError" role="alert">Please enter your delivery address.</div>
+  <p class="validation-hint" id="validationHint" aria-live="polite">Enter a valid name and address. If you add a phone number, it must be 10 digits.</p>
   <input id="cfood" placeholder="Food instructions (e.g. Normal spicy / Less spicy / Extra spicy)">
 </div>
 <div class="howto">
@@ -321,22 +326,41 @@ function refresh(){
   document.getElementById("deliveryNote").textContent = subtotal > FREE_DELIVERY_THRESHOLD
     ? "Free delivery applied!"
     : "Free delivery on orders above ₹3,000";
-  document.getElementById("send").disabled = selections === 0;
+  document.getElementById("send").disabled = selections === 0 || !detailsAreValid();
+}
+function detailsAreValid(){
+  var phone = document.getElementById("cphone").value.trim();
+  var name = document.getElementById("cname").value.trim();
+  var address = document.getElementById("cnote").value.trim();
+  return /^[0-9]{10}$/.test(phone) || phone === "" ? (/^[A-Za-z ]+$/.test(name) && name.length > 0 && address.length > 0) : false;
+}
+function validateDetails(){
+  var phone = document.getElementById("cphone").value.trim();
+  var name = document.getElementById("cname").value.trim();
+  var address = document.getElementById("cnote").value.trim();
+  var phoneOk = phone === "" || /^[0-9]{10}$/.test(phone);
+  var nameOk = name.length > 0 && /^[A-Za-z ]+$/.test(name);
+  var addressOk = address.length > 0;
+  [["cphone","phoneError",!phoneOk],["cname","nameError",!nameOk && name.length>0],["cnote","addressError",!addressOk]].forEach(function(row){
+    document.getElementById(row[0]).classList.toggle("invalid",row[2]);
+    document.getElementById(row[1]).classList.toggle("show",row[2]);
+  });
+  var hint = document.getElementById("validationHint");
+  if (!nameOk) hint.textContent = name ? "Fix the name: use letters and spaces only." : "Please enter your name using letters and spaces only.";
+  else if (!addressOk) hint.textContent = "Please enter your delivery address.";
+  else if (!phoneOk) hint.textContent = "Fix the phone number: enter exactly 10 digits, numbers only.";
+  else hint.textContent = "Details look good. You can place your WhatsApp order when an item is selected.";
+  var selected = Object.keys(cart).some(function(k){return cart[k]>0;});
+  document.getElementById("send").disabled = !selected || !nameOk || !addressOk || !phoneOk;
+  return nameOk && addressOk && phoneOk;
 }
 document.getElementById("send").onclick = function(){
-  var nm = document.getElementById("cname").value.trim();
-  var nt = document.getElementById("cnote").value.trim();
-  var nameField = document.getElementById("cname");
-  var addressField = document.getElementById("cnote");
-  var missing = !nm || !nt;
-  nameField.classList.toggle("invalid", !nm);
-  addressField.classList.toggle("invalid", !nt);
-  document.getElementById("detailError").classList.toggle("show", missing);
-  if (missing) {
+  if (!validateDetails()) {
     document.querySelector(".details").scrollIntoView({behavior:"smooth",block:"center"});
-    (!nm ? nameField : addressField).focus({preventScroll:true});
     return;
   }
+  var nm = document.getElementById("cname").value.trim();
+  var nt = document.getElementById("cnote").value.trim();
   var lines = ["Hello DhostiDaawat, I want to place an order:", "", "CUSTOMER DETAILS", "------------------------------"];
   var phone = document.getElementById("cphone").value.trim();
   var food = document.getElementById("cfood").value.trim();
@@ -350,7 +374,7 @@ document.getElementById("send").onclick = function(){
     if (cart[k] > 0){
       var it = lookup(k);
       var amount = lineTotal(k, cart[k]);
-      itemRows.push({name: it.name.replace(/ \\(1 Kg\\)$/i, ""), qty: cart[k] + " Kg", amount: amount});
+      itemRows.push({name: it.name.replace(/ \(1 Kg\)$/i, ""), qty: cart[k] + " Kg", amount: amount});
       total += amount;
     }
   });
@@ -358,30 +382,30 @@ document.getElementById("send").onclick = function(){
   var delivery = hasItems ? deliveryFor(total) : 0;
   if (hasItems) {
     var subtotal = total;
-    lines.push("", "COST DETAILS", "----------------------------------------------------------------");
-    lines.push("Item | Quantity | Amount");
-    lines.push("----------------------------------------------------------------");
-    itemRows.forEach(function(item){
-      lines.push(item.name + " | " + item.qty + " | " + money(item.amount));
+    lines.push("", "ORDER COST SUMMARY", "------------------------------");
+    itemRows.forEach(function(item,index){
+      lines.push((index+1) + ". " + item.name);
+      lines.push("   " + item.qty + "  ×  " + money(item.amount / (Number(item.qty.replace(" Kg","")) || 1)) + "  =  " + money(item.amount));
     });
+    lines.push("------------------------------");
+    lines.push("Subtotal          " + money(subtotal));
+    lines.push("Delivery          " + (delivery === 0 ? "FREE" : money(delivery)));
+    lines.push("------------------------------");
     total += delivery;
-    lines.push("----------------------------------------------------------------");
-    lines.push("Subtotal | | " + money(subtotal));
-    lines.push("Delivery charges | | " + (delivery === 0 ? "FREE" : money(delivery)));
-    lines.push("TOTAL | | " + money(total));
+    lines.push("TOTAL             " + money(total));
   }
   window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 };
-["cname","cnote"].forEach(function(id){
+["cphone","cname","cnote"].forEach(function(id){
   document.getElementById(id).addEventListener("input", function(){
-    this.classList.toggle("invalid", !this.value.trim());
-    if (document.getElementById("cname").value.trim() && document.getElementById("cnote").value.trim()) {
-      document.getElementById("detailError").classList.remove("show");
-    }
+    if (id === "cphone") this.value = this.value.replace(/[^0-9]/g,"").slice(0,10);
+    if (id === "cname") this.value = this.value.replace(/[^A-Za-z ]/g,"");
+    validateDetails();
   });
 });
 build(RAW, "raw", "r");
 build(COOK, "cook", "c");
+validateDetails();
 </script>
 </body>
 </html>
