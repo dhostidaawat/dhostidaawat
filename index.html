@@ -203,6 +203,7 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 </div>
 <div class="homestyle">❦ Note : Taste will be like Home Style ❦</div>
 
+<p class="homestyle">❦ Free delivery on orders above ₹3,000 ❦</p>
 <div class="details">
   <b>Your details</b>
   <p class="error" id="detailError" role="alert">Please enter your name and delivery address before ordering.</p>
@@ -224,7 +225,7 @@ header .brand-copy h1,header .brand-copy .tag{text-align:center}
 </div>
 
 <div class="bar">
-  <div><span id="count">0 items</span> · Total (incl. delivery) <b id="total">₹0</b></div>
+  <div><span id="count">0 items</span> · Total (incl. delivery) <b id="total">₹0</b><small id="deliveryNote" style="display:block;font-size:.75rem;line-height:1.2;margin-top:2px">Free delivery on orders above ₹3,000</small></div>
   <button class="send" id="send" disabled>Order on WhatsApp</button>
 </div>
 
@@ -296,6 +297,10 @@ function setCustomQty(key, value){
   refresh();
 }
 var DELIVERY_CHARGE = 49;
+var FREE_DELIVERY_THRESHOLD = 3000;
+function deliveryFor(subtotal){
+  return subtotal > FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_CHARGE;
+}
 function refresh(){
   var selections = 0, subtotal = 0;
   Object.keys(cart).forEach(function(k){
@@ -309,9 +314,13 @@ function refresh(){
       priceLabel.textContent = "0.5 Kg: " + money(lineTotal(k, 0.5));
     }
   });
-  var total = selections > 0 ? subtotal + DELIVERY_CHARGE : 0;
+  var delivery = selections > 0 ? deliveryFor(subtotal) : 0;
+  var total = selections > 0 ? subtotal + delivery : 0;
   document.getElementById("count").textContent = selections + (selections === 1 ? " selection" : " selections");
   document.getElementById("total").textContent = money(total);
+  document.getElementById("deliveryNote").textContent = subtotal > FREE_DELIVERY_THRESHOLD
+    ? "Free delivery applied!"
+    : "Free delivery on orders above ₹3,000";
   document.getElementById("send").disabled = selections === 0;
 }
 document.getElementById("send").onclick = function(){
@@ -337,9 +346,12 @@ document.getElementById("send").onclick = function(){
       total += amount;
     }
   });
-  if (Object.keys(cart).some(function(k){ return cart[k] > 0; })) {
-    total += DELIVERY_CHARGE;
-    lines.push("", "Delivery charges: " + money(DELIVERY_CHARGE));
+  var hasItems = Object.keys(cart).some(function(k){ return cart[k] > 0; });
+  var delivery = hasItems ? deliveryFor(total) : 0;
+  if (hasItems) {
+    lines.push("", "Subtotal: " + money(total));
+    lines.push("Delivery charges: " + (delivery === 0 ? "FREE" : money(delivery)));
+    total += delivery;
   }
   lines.push("Total: " + money(total));
   var phone = document.getElementById("cphone").value.trim();
