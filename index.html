@@ -349,11 +349,20 @@ document.getElementById("send").onclick = function(){
   var hasItems = Object.keys(cart).some(function(k){ return cart[k] > 0; });
   var delivery = hasItems ? deliveryFor(total) : 0;
   if (hasItems) {
-    lines.push("", "Subtotal: " + money(total));
-    lines.push("Delivery charges: " + (delivery === 0 ? "FREE" : money(delivery)));
+    var subtotal = total;
     total += delivery;
+    lines.push(
+      "",
+      "ORDER SUMMARY",
+      "------------------------------",
+      "Subtotal         | " + money(subtotal),
+      "Delivery charges | " + (delivery === 0 ? "FREE" : money(delivery)),
+      "------------------------------",
+      "TOTAL            | " + money(total)
+    );
+  } else {
+    lines.push("Total: " + money(total));
   }
-  lines.push("Total: " + money(total));
   var phone = document.getElementById("cphone").value.trim();
   var food = document.getElementById("cfood").value.trim();
   if (phone) lines.push("Phone: " + phone);
